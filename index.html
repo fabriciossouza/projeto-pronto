@@ -3,106 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projeto Pronto · Sistemas prontos para pequenos negócios</title>
-<meta name="description" content="Ajudo microempresários a tirar ideias do papel: entendo onde o negócio perde tempo ou cliente e entrego uma solução funcionando, sem fins lucrativos.">
+<title>Projeto Pronto · Fabrício Souza</title>
+<meta name="description" content="Sistemas simples para pequenos negócios, feitos pelo Fabrício Souza, sem cobrar.">
 <meta property="og:title" content="Projeto Pronto">
-<meta property="og:description" content="Sistemas prontos para pequenos negócios. Do problema ao sistema funcionando, sem fins lucrativos.">
-<meta property="og:image" content="https://projeto-pronto-x0t7.onrender.com/assets/og.png">
+<meta property="og:description" content="Sistemas simples para quem toca o negócio sozinho. Feitos pelo Fabrício Souza, sem cobrar.">
+<meta property="og:image" content="https://projetopronto.onrender.com/assets/og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="assets/rough.js"></script>
 <style>
-  :root { --navy: #0b1a3a; --azul: #1463ff; --azul-claro: #e8f0ff; --fundo: #f6f8fc; --texto: #3b4660; --borda: #e2e7f1; }
+  :root { --papel: #f4f2ec; --tinta: #1a1a1a; --azul: #0a55b5; --vermelho: #d9452b; --cinza: #6b6b6b; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Poppins', system-ui, sans-serif; color: var(--texto); background: #fff; line-height: 1.6; }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { color: var(--navy); line-height: 1.2; }
+  body {
+    font-family: 'Barlow', system-ui, sans-serif; font-size: 18px; color: var(--tinta); line-height: 1.6;
+    background: var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; line-height: 1.05; }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borda); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 18px; }
-  .marca svg { width: 48px; height: 30px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--azul); color: #fff; font-weight: 600; padding: 14px 24px; border-radius: 999px; transition: transform .15s, box-shadow .15s; box-shadow: 0 8px 24px rgba(20,99,255,.25); }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20,99,255,.35); }
-  .btn svg { width: 20px; height: 20px; }
-  .btn-sm { padding: 9px 16px; font-size: 14px; box-shadow: none; }
-  .btn-linha { background: transparent; color: var(--navy); border: 2px solid var(--borda); box-shadow: none; }
-  .btn-linha:hover { border-color: var(--azul); box-shadow: none; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Barlow Condensed'; font-weight: 700; font-size: 24px; }
+  .marca svg { width: 46px; height: 29px; }
+  .zap { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--azul); color: var(--azul); }
 
-  .hero { background: linear-gradient(180deg, var(--fundo) 0%, #fff 100%); padding: 72px 0 64px; }
-  .hero .wrap { display: grid; gap: 40px; align-items: center; }
-  .selo { display: inline-block; background: var(--azul-claro); color: var(--azul); font-weight: 600; font-size: 13px; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; letter-spacing: -.5px; }
-  .hero h1 span { color: var(--azul); }
-  .hero p { font-size: 18px; margin: 20px 0 32px; max-width: 540px; }
-  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero-arte { display: flex; justify-content: center; }
-  .hero-arte svg { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 20px 40px rgba(11,26,58,.12)); }
+  .abertura { padding: 40px 0 70px; display: grid; gap: 30px; align-items: center; }
+  .abertura h1 { font-size: clamp(44px, 8vw, 78px); }
+  .abertura h1 em { font-style: normal; color: var(--azul); }
+  .abertura p { margin-top: 22px; max-width: 520px; }
+  .botao { position: relative; display: inline-block; margin-top: 30px; padding: 14px 26px; font-weight: 600; text-decoration: none; color: #fff; }
+  .botao span { position: relative; z-index: 1; }
+  .botao svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .desenho { width: 100%; max-width: 380px; justify-self: center; }
 
-  section { padding: 72px 0; }
-  .titulo { text-align: center; max-width: 640px; margin: 0 auto 44px; }
-  .titulo h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; }
-  .titulo p { margin-top: 12px; font-size: 17px; }
+  .rotulo { font-family: 'Barlow Condensed'; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--azul); font-size: 16px; }
+  .secao-titulo { font-size: clamp(34px, 5vw, 48px); margin: 6px 0 10px; }
 
-  .passos { display: grid; gap: 20px; }
-  .passo { background: var(--fundo); border-radius: 20px; padding: 28px; }
-  .passo .num { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; margin-bottom: 16px; }
-  .passo h3 { font-size: 19px; margin-bottom: 8px; }
+  .caso { display: grid; gap: 22px; align-items: center; padding: 46px 0; border-top: 2px dashed #cfcabd; }
+  .caso h3 { font-size: 32px; margin: 4px 0 10px; }
+  .caso p + p { margin-top: 10px; }
+  .caso .nota { font-size: 16px; color: var(--cinza); }
+  .caso .desenho { max-width: 300px; }
 
-  .cards { display: grid; gap: 20px; }
-  .card { border: 1px solid var(--borda); border-radius: 20px; padding: 28px; background: #fff; transition: transform .15s, box-shadow .15s, border-color .15s; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(11,26,58,.08); border-color: #c9d6f2; }
-  .icone { width: 52px; height: 52px; border-radius: 14px; background: var(--azul-claro); display: grid; place-items: center; margin-bottom: 18px; }
-  .icone svg { width: 26px; height: 26px; stroke: var(--azul); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .card h3 { font-size: 19px; margin-bottom: 8px; }
-  .tag { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--azul); }
+  .jeito { padding: 60px 0; }
+  .jeito p { max-width: 640px; margin-top: 12px; }
 
-  .valores { background: var(--navy); color: #c9d3ea; border-radius: 28px; padding: 44px 28px; display: grid; gap: 28px; }
-  .valores h3 { color: #fff; font-size: 18px; margin-bottom: 6px; }
+  .fim { padding: 30px 0 80px; text-align: center; }
+  .fim h2 { font-size: clamp(36px, 6vw, 56px); }
+  .fim p { max-width: 520px; margin: 14px auto 0; }
 
-  .quem { display: grid; gap: 28px; align-items: center; background: var(--fundo); border-radius: 28px; padding: 36px 28px; }
-  .avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 34px; font-weight: 700; display: grid; place-items: center; }
-  .quem h2 { font-size: 26px; }
-  .quem p { margin: 10px 0 20px; }
+  footer { border-top: 2px solid var(--tinta); padding: 22px 0 30px; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
-  .final { text-align: center; }
-  .final h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 14px; }
-  .final p { max-width: 560px; margin: 0 auto 30px; font-size: 17px; }
-
-  footer { border-top: 1px solid var(--borda); padding: 28px 0; font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-  footer a:hover { color: var(--azul); }
-
-  @media (max-width: 759px) { .hero-arte { display: none; } .hero { padding: 48px 0; } }
-  @media (min-width: 760px) {
-    .hero .wrap { grid-template-columns: 1.3fr 1fr; }
-    .passos { grid-template-columns: repeat(3, 1fr); }
-    .cards { grid-template-columns: repeat(2, 1fr); }
-    .valores { grid-template-columns: repeat(3, 1fr); padding: 52px 44px; }
-    .quem { grid-template-columns: auto 1fr; padding: 44px; }
+  @media (min-width: 780px) {
+    .abertura { grid-template-columns: 1.25fr 1fr; padding-top: 60px; }
+    .caso { grid-template-columns: 1.3fr 1fr; gap: 50px; }
+    .caso:nth-of-type(even) .texto { order: 2; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a href="#" class="marca" aria-label="Projeto Pronto">
-      <svg viewBox="0 0 1610 1000" aria-hidden="true"><use href="#pp"/></svg>
-      Projeto Pronto
-    </a>
-    <a class="btn btn-sm" href="https://wa.me/5577999638652?text=Ol%C3%A1%2C%20Fabr%C3%ADcio!%20Vi%20o%20Projeto%20Pronto%20e%20queria%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Fale comigo</a>
-  </div>
-</header>
-
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="pp" viewBox="180 470 1610 1000">
-      <linearGradient id="ppg" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#0b1d45"/><stop offset="1" stop-color="#0a55b5"/></linearGradient>
+      <linearGradient id="ppg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0b1d45"/><stop offset="1" stop-color="#0a55b5"/></linearGradient>
       <linearGradient id="ppc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e0ff"/><stop offset="1" stop-color="#0063ff"/></linearGradient>
       <path fill="url(#ppg)" d="M197,483H560A294.5 294.5 0 0 1 560,1072H368V1280L197,1450V1072L368,900H560A122.5 122.5 0 0 0 560,655H368Z"/>
       <path fill="url(#ppg)" d="M767,483H1130A294.5 294.5 0 0 1 1130,1072H938V1280L767,1450V1072L938,900H1130A122.5 122.5 0 0 0 1130,655H938Z"/>
@@ -111,135 +79,171 @@
   </defs>
 </svg>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <span class="selo">Sem fins lucrativos · Remoto, Brasil</span>
-        <h1>Ajudo microempresários a <span>tirar ideias do papel.</span></h1>
-        <p>Eu converso com o dono do negócio, entendo onde ele perde tempo ou cliente e entrego uma solução funcionando, pronta para o dia a dia.</p>
-        <div class="acoes">
-          <a class="btn" href="https://wa.me/5577999638652?text=Ol%C3%A1%2C%20Fabr%C3%ADcio!%20Vi%20o%20Projeto%20Pronto%20e%20queria%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 23.8l6.3-1.6a11.8 11.8 0 0 0 5.6 1.4 11.8 11.8 0 0 0 8.4-20.1z"/></svg>
-            Fale comigo no WhatsApp
-          </a>
-          <a class="btn btn-linha" href="#projetos">Ver o que já saiu</a>
-        </div>
-      </div>
-      <div class="hero-arte">
-        <svg viewBox="0 0 1610 1000" role="img" aria-label="Logo Projeto Pronto"><use href="#pp"/></svg>
-      </div>
+<header>
+  <div class="wrap">
+    <a class="marca" href="#"><svg viewBox="0 0 1610 1000" aria-hidden="true"><use href="#pp"/></svg>Projeto Pronto</a>
+    <a class="zap" href="https://wa.me/5577999638652?text=Oi%2C%20Fabr%C3%ADcio!%20Vi%20o%20Projeto%20Pronto." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="abertura">
+    <div>
+      <h1>Sistema simples para quem toca o negócio <em>sozinho.</em></h1>
+      <p>Sou o Fabrício, programador há mais de 15 anos. No Projeto Pronto eu pego um problema do dia a dia de um pequeno negócio e resolvo com um sistema que funciona no celular. Não cobro por isso.</p>
+      <a class="botao" data-cor="#0a55b5" href="https://wa.me/5577999638652?text=Oi%2C%20Fabr%C3%ADcio!%20Vi%20o%20Projeto%20Pronto%20e%20queria%20te%20contar%20um%20problema%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span>Me conta o seu problema no WhatsApp</span></a>
     </div>
+    <svg class="desenho" id="d-abertura" viewBox="0 0 380 340"></svg>
   </section>
 
-  <section id="como">
-    <div class="wrap">
-      <div class="titulo">
-        <h2>Como funciona</h2>
-        <p>Sem pacote fechado e sem termo difícil. O ponto de partida é o problema do seu negócio.</p>
+  <section id="projetos">
+    <div class="rotulo">O que já saiu daqui</div>
+    <h2 class="secao-titulo">Quatro sistemas, quatro problemas</h2>
+
+    <article class="caso" id="barbearia">
+      <div class="texto">
+        <div class="rotulo">Barbearia</div>
+        <h3>Agenda que sabe quanto tempo cada serviço leva</h3>
+        <p>O Google Agenda não sabe que um corte leva 30 minutos e uma barba leva 15. O site sabe: o cliente escolhe o serviço e só vê os horários em que ele cabe.</p>
+        <p>O horário marcado cai na agenda do barbeiro, e o cliente recebe um lembrete no celular antes de ir.</p>
       </div>
-      <div class="passos">
-        <div class="passo">
-          <div class="num">1</div>
-          <h3>A gente conversa</h3>
-          <p>Você me conta como o seu negócio funciona hoje: onde perde tempo, onde perde cliente, o que vive dando dor de cabeça.</p>
-        </div>
-        <div class="passo">
-          <div class="num">2</div>
-          <h3>Eu desenho a solução</h3>
-          <p>Penso na forma mais simples de resolver, do jeito que você e seus clientes já usam: celular, WhatsApp, Google.</p>
-        </div>
-        <div class="passo">
-          <div class="num">3</div>
-          <h3>Entrego funcionando</h3>
-          <p>Coloco no ar, ensino a usar e acompanho depois, para o sistema continuar funcionando no dia a dia.</p>
-        </div>
+      <svg class="desenho" id="d-agenda" viewBox="0 0 300 300"></svg>
+    </article>
+
+    <article class="caso" id="lanchonete">
+      <div class="texto">
+        <div class="rotulo">Lanchonete</div>
+        <h3>Cardápio no QR code da mesa</h3>
+        <p>O cliente lê o QR code e pede pelo celular, na mesa ou para entrega. O pedido aparece na tela da cozinha na hora.</p>
+        <p>Na hora de pagar, o garçom fecha a conta e o dono vê o que entrou no dia, separado em PIX, cartão e dinheiro.</p>
       </div>
-    </div>
+      <svg class="desenho" id="d-cardapio" viewBox="0 0 300 300"></svg>
+    </article>
+
+    <article class="caso" id="avaliacao">
+      <div class="texto">
+        <div class="rotulo">Consultoria de educação</div>
+        <h3>Avaliação de equipes sem planilha</h3>
+        <p>Uma consultoria precisava avaliar os profissionais de uma rede de escolas. Cada pessoa responde pelo celular, e a consultoria vê o resultado por pessoa e por escola.</p>
+        <p>Quem ainda não respondeu recebe um lembrete por e-mail, todos de uma vez.</p>
+      </div>
+      <svg class="desenho" id="d-avaliacao" viewBox="0 0 300 300"></svg>
+    </article>
+
+    <article class="caso" id="atendente">
+      <div class="texto">
+        <div class="rotulo">Lava-jato, barbearia, clínica</div>
+        <h3>Atendente que conversa e marca o horário</h3>
+        <p>Um chat que responde o cliente, tira as dúvidas mais comuns e marca o horário sozinho, inclusive fora do expediente.</p>
+        <p class="nota">Este ainda procura o primeiro negócio para usar.</p>
+      </div>
+      <svg class="desenho" id="d-chat" viewBox="0 0 300 300"></svg>
+    </article>
   </section>
 
-  <section id="projetos" style="background: var(--fundo);">
-    <div class="wrap">
-      <div class="titulo">
-        <h2>O que já saiu daqui</h2>
-        <p>Cada um nasceu de um problema real de um pequeno negócio.</p>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <div class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2 2 4-4"/></svg></div>
-          <h3>Agenda online para barbearia</h3>
-          <p>O cliente escolhe o serviço e marca sozinho, só nos horários livres. O dono acompanha a agenda, os lembretes e o faturamento pelo celular.</p>
-          <span class="tag">Menos tempo respondendo mensagem</span>
-        </div>
-        <div class="card">
-          <div class="icone"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div>
-          <h3>Cardápio digital para lanchonete</h3>
-          <p>O cliente pede pelo QR code da mesa ou para entrega, o pedido chega direto na cozinha e o garçom fecha a conta sem papel.</p>
-          <span class="tag">Pedido sem erro e sem fila</span>
-        </div>
-        <div class="card">
-          <div class="icone"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-          <h3>Avaliação de equipes para consultoria</h3>
-          <p>Uma consultoria de educação aplica avaliações nas equipes das escolas e vê o resultado por pessoa e por escola, com lembrete para quem ainda não respondeu.</p>
-          <span class="tag">Do formulário em papel ao relatório pronto</span>
-        </div>
-        <div class="card">
-          <div class="icone"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
-          <h3>Atendente com IA</h3>
-          <p>Para lava-jato, barbearia ou clínica: um atendente que conversa com o cliente, tira dúvidas e marca o horário sozinho, a qualquer hora.</p>
-          <span class="tag">Atendimento que não dorme</span>
-        </div>
-      </div>
-    </div>
+  <section class="jeito">
+    <div class="rotulo">Como eu trabalho</div>
+    <h2 class="secao-titulo">Primeiro a conversa, depois o código</h2>
+    <p>Antes de escrever qualquer linha, eu quero entender como o seu negócio funciona hoje e onde ele perde tempo ou cliente. Às vezes a solução é um sistema; às vezes é só organizar o que já existe. Quando for sistema, eu desenho, construo, coloco no ar e acompanho depois.</p>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="valores">
-        <div>
-          <h3>Sem fins lucrativos</h3>
-          <p>O Projeto Pronto existe para ajudar quem está começando ou tocando o negócio sozinho.</p>
-        </div>
-        <div>
-          <h3>Feito para o dia a dia</h3>
-          <p>Nada de sistema complicado. Funciona no celular e no jeito que o seu cliente já está acostumado.</p>
-        </div>
-        <div>
-          <h3>De ponta a ponta</h3>
-          <p>Entender o problema, desenhar, construir, colocar no ar e manter funcionando. Tudo com a mesma pessoa.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top: 0;">
-    <div class="wrap">
-      <div class="quem">
-        <div class="avatar">FS</div>
-        <div>
-          <h2>Quem faz</h2>
-          <p>Sou o Fabrício Souza, engenheiro de software há mais de 15 anos. No Projeto Pronto, uso essa experiência para resolver problemas de pequenos negócios.</p>
-          <a class="btn btn-linha btn-sm" href="https://www.linkedin.com/in/fabriciosouzza" target="_blank" rel="noopener">Ver meu LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="wrap">
-      <h2>Tem um problema no seu negócio?</h2>
-      <p>Me conta como ele funciona hoje. Se der para resolver com um sistema simples, a gente resolve junto.</p>
-      <a class="btn" href="https://wa.me/5577999638652?text=Ol%C3%A1%2C%20Fabr%C3%ADcio!%20Vi%20o%20Projeto%20Pronto%20e%20queria%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Fale comigo no WhatsApp</a>
-    </div>
+  <section class="fim">
+    <h2>Tem um problema assim no seu negócio?</h2>
+    <p>Me chama e me conta como funciona hoje. Se der para resolver com algo simples, a gente resolve junto.</p>
+    <a class="botao" data-cor="#0a55b5" href="https://wa.me/5577999638652?text=Oi%2C%20Fabr%C3%ADcio!%20Vi%20o%20Projeto%20Pronto%20e%20queria%20te%20contar%20um%20problema%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener"><span>Chamar no WhatsApp</span></a>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Projeto Pronto · Remoto, Brasil</span>
-    <span><a href="https://www.linkedin.com/company/projeto-pronto" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>Projeto Pronto · Fabrício Souza · Remoto, Brasil</span>
+    <span><a href="https://www.linkedin.com/in/fabriciosouzza" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.linkedin.com/company/projeto-pronto" target="_blank" rel="noopener">Página do projeto</a></span>
   </div>
 </footer>
 
+<script>
+const T = '#1a1a1a', A = '#0a55b5', V = '#d9452b', C = '#9a9a9a', P = '#f4f2ec';
+const NS = 'http://www.w3.org/2000/svg';
+const hs = (...n) => n.reduce((a, b) => (a * 31 + Math.round(b * 7)) % 2147483647, 7) || 1;
+function tela(id) { const s = document.getElementById(id); return { s, rc: rough.svg(s) }; }
+function add(s, el) { s.appendChild(el); return el; }
+function ret(t, x, y, w, h, o = {}) { return add(t.s, t.rc.rectangle(x, y, w, h, { stroke: T, strokeWidth: 2, roughness: 1.4, seed: hs(x, y, w, h), ...o })); }
+function lin(t, x1, y1, x2, y2, o = {}) { return add(t.s, t.rc.line(x1, y1, x2, y2, { stroke: T, strokeWidth: 2, roughness: 1.2, seed: hs(x1, y1, x2, y2), ...o })); }
+function circ(t, x, y, d, o = {}) { return add(t.s, t.rc.circle(x, y, d, { stroke: T, strokeWidth: 2, roughness: 1.3, seed: hs(x, y, d), ...o })); }
+function cam(t, pts, o = {}) { return add(t.s, t.rc.linearPath(pts, { stroke: T, strokeWidth: 2.5, roughness: 1, seed: hs(...pts.flat()), ...o })); }
+function txt(t, x, y, s, o = {}) { const e = document.createElementNS(NS, 'text'); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('font-family', o.f || 'Barlow Condensed'); e.setAttribute('font-weight', o.w || 600); e.setAttribute('font-size', o.size || 16); e.setAttribute('fill', o.cor || T); if (o.anchor) e.setAttribute('text-anchor', o.anchor); e.textContent = s; return add(t.s, e); }
+function check(t, x, y, k = 1, cor = A) { cam(t, [[x, y], [x + 8 * k, y + 8 * k], [x + 24 * k, y - 10 * k]], { stroke: cor, strokeWidth: 3.5 * k }); }
+function celular(t, x, y, w, h) { ret(t, x, y, w, h, { fill: P, fillStyle: 'solid', strokeWidth: 2.5 }); lin(t, x + w / 2 - 14, y + 12, x + w / 2 + 14, y + 12); }
+
+function abertura() {
+  const t = tela('d-abertura');
+  ret(t, 20, 70, 170, 130, { stroke: C, fill: '#e6e2d6', fillStyle: 'hachure', hachureGap: 7 });
+  txt(t, 32, 98, 'ANTES', { cor: C, size: 18 });
+  ['horário amanhã?', 'tem às 15h?', 'e às 16h?'].forEach((m, i) => { ret(t, 34, 110 + i * 28, 140, 22, { stroke: C, strokeWidth: 1.5, fill: P, fillStyle: 'solid' }); txt(t, 42, 126 + i * 28, m, { cor: C, size: 15, f: 'Barlow', w: 500 }); });
+  cam(t, [[196, 150], [236, 150]], { stroke: A }); cam(t, [[226, 141], [237, 150], [226, 159]], { stroke: A });
+  celular(t, 246, 40, 118, 230);
+  txt(t, 258, 80, 'Corte · 30 min', { size: 15 });
+  ['09:00', '09:30', '10:00', '11:30'].forEach((h, i) => { const ok = i !== 1; ret(t, 258, 94 + i * 38, 94, 28, ok ? { stroke: A, fill: '#dce6f5', fillStyle: 'solid' } : { stroke: C, strokeWidth: 1.5 }); txt(t, 270, 114 + i * 38, h, { cor: ok ? A : C, size: 17 }); if (!ok) lin(t, 262, 108 + i * 38, 348, 108 + i * 38, { stroke: V, strokeWidth: 2 }); });
+  check(t, 322, 112, 0.8);
+  txt(t, 305, 300, 'o cliente marca sozinho', { anchor: 'middle', size: 17, cor: A });
+}
+
+function agenda() {
+  const t = tela('d-agenda');
+  ret(t, 30, 30, 240, 230, { fill: P, fillStyle: 'solid', strokeWidth: 2.5 });
+  lin(t, 30, 70, 270, 70);
+  txt(t, 150, 58, 'SEGUNDA', { anchor: 'middle', size: 20 });
+  const linhas = [['09:00', 'Corte', 60], ['10:00', 'Barba', 30], ['10:30', '', 0], ['11:00', 'Corte + barba', 60]];
+  let y = 84;
+  linhas.forEach(([h, s, alt]) => { txt(t, 42, y + 18, h, { size: 16, cor: C }); if (alt) { const a = alt * 0.55 + 10; ret(t, 96, y, 160, a, { stroke: A, fill: '#dce6f5', fillStyle: 'hachure', hachureGap: 6, fillWeight: 1 }); txt(t, 106, y + 18, s, { size: 16, cor: A }); y += a + 10; } else { ret(t, 96, y, 160, 26, { stroke: C, strokeWidth: 1.5 }); txt(t, 106, y + 18, 'livre', { size: 16, cor: C }); y += 36; } });
+  circ(t, 250, 250, 46, { stroke: A, fill: P, fillStyle: 'solid', strokeWidth: 2.5 }); cam(t, [[250, 236], [250, 252], [262, 258]], { stroke: A });
+}
+
+function cardapio() {
+  const t = tela('d-cardapio');
+  ret(t, 24, 60, 100, 100, { strokeWidth: 2.5 });
+  [[34, 70], [94, 70], [34, 130]].forEach(([x, y]) => ret(t, x, y, 22, 22, { fill: T, fillStyle: 'solid' }));
+  [[66, 96], [80, 110], [96, 128], [66, 130], [100, 100]].forEach(([x, y]) => ret(t, x, y, 10, 10, { fill: T, fillStyle: 'solid', roughness: 0.6 }));
+  txt(t, 74, 186, 'mesa 4', { anchor: 'middle', size: 18 });
+  cam(t, [[134, 110], [168, 110]], { stroke: A }); cam(t, [[158, 101], [169, 110], [158, 119]], { stroke: A });
+  ret(t, 176, 40, 104, 150, { fill: P, fillStyle: 'solid', strokeWidth: 2.5 });
+  txt(t, 228, 64, 'COZINHA', { anchor: 'middle', size: 17 });
+  lin(t, 176, 74, 280, 74);
+  ['1 X-bacon', '2 refri', '1 batata'].forEach((s, i) => txt(t, 188, 100 + i * 26, s, { size: 16, f: 'Barlow', w: 500 }));
+  ret(t, 188, 160, 80, 20, { stroke: A, fill: '#dce6f5', fillStyle: 'solid' }); txt(t, 228, 175, 'em preparo', { anchor: 'middle', size: 14, cor: A });
+  [['PIX', 120], ['cartão', 80], ['dinheiro', 50]].forEach(([n, w], i) => { txt(t, 30, 232 + i * 22, n, { size: 15, cor: C }); ret(t, 96, 219 + i * 22, w, 14, { stroke: A, fill: A, fillStyle: 'hachure', hachureGap: 4 }); });
+}
+
+function avaliacao() {
+  const t = tela('d-avaliacao');
+  lin(t, 40, 250, 270, 250, { strokeWidth: 2.5 }); lin(t, 40, 110, 40, 250, { strokeWidth: 2.5 });
+  [[60, 110, 'A'], [110, 70, 'B'], [160, 130, 'C'], [210, 90, 'D']].forEach(([x, h, n]) => { ret(t, x, 250 - h, 34, h, { stroke: A, fill: A, fillStyle: 'hachure', hachureGap: 6 }); txt(t, x + 17, 272, 'escola ' + n, { anchor: 'middle', size: 14, cor: C }); });
+  ret(t, 130, 20, 150, 62, { fill: P, fillStyle: 'solid' });
+  txt(t, 142, 44, '3 sem resposta', { size: 17, cor: V });
+  txt(t, 142, 70, 'lembrete enviado', { size: 17, cor: A }); check(t, 250, 62, 0.6);
+}
+
+function chat() {
+  const t = tela('d-chat');
+  celular(t, 70, 20, 160, 270);
+  const b = (x, y, w, s, cli) => { ret(t, x, y, w, 30, cli ? { stroke: C, strokeWidth: 1.5 } : { stroke: A, fill: '#dce6f5', fillStyle: 'solid' }); txt(t, x + 10, y + 20, s, { size: 15, f: 'Barlow', w: 500, cor: cli ? T : A }); };
+  b(80, 50, 132, 'tem horário hoje?', true);
+  b(84, 92, 138, 'tenho às 16h e 17h', false);
+  b(84, 134, 70, 'às 17h', true);
+  b(92, 176, 130, 'marcado: 17h', false);
+  check(t, 200, 190, 0.55);
+  txt(t, 150, 270, '23:40', { anchor: 'middle', size: 16, cor: C });
+}
+
+function botoes() {
+  document.querySelectorAll('.botao').forEach(a => {
+    const s = document.createElementNS(NS, 'svg'); a.prepend(s);
+    const w = a.offsetWidth, h = a.offsetHeight; s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    s.appendChild(rough.svg(s).rectangle(2, 2, w - 4, h - 4, { fill: a.dataset.cor, fillStyle: 'solid', stroke: '#1a1a1a', strokeWidth: 2, roughness: 1.5, seed: hs(w, h) }));
+  });
+}
+
+document.fonts.ready.then(() => { abertura(); agenda(); cardapio(); avaliacao(); chat(); botoes(); });
+</script>
 </body>
 </html>
