@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 160 1660 1660"><g>
+      <linearGradient id="ppg" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#0b1d45"/><stop offset="1" stop-color="#0a55b5"/></linearGradient>
+      <linearGradient id="ppc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e0ff"/><stop offset="1" stop-color="#0063ff"/></linearGradient>
+      <path fill="url(#ppg)" d="M197,483H560A294.5 294.5 0 0 1 560,1072H368V1280L197,1450V1072L368,900H560A122.5 122.5 0 0 0 560,655H368Z"/>
+      <path fill="url(#ppg)" d="M767,483H1130A294.5 294.5 0 0 1 1130,1072H938V1280L767,1450V1072L938,900H1130A122.5 122.5 0 0 0 1130,655H938Z"/>
+      <path fill="url(#ppc)" d="M1020,1140H1205L1270,1210L1775,700L1273,1453Z"/>
+    </g></svg>
